@@ -4,10 +4,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Get Information</title>
+  <title>Customer Information</title>
   <style>
     body {
-      font-family: Arial, sans-serif;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
       background: #f5f7fa;
       margin: 0;
       padding: 0;
@@ -15,112 +15,71 @@
     }
 
     .container {
-      max-width: 600px;
-      margin: 20px auto;
+      max-width: 700px;
+      margin: 30px auto;
       background: #fff;
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
     }
 
     /* Header */
     .header {
-      background: linear-gradient(135deg, #c1ccd1, #349ccc);
+      background: linear-gradient(135deg, #0ea5e9, #000);
       text-align: center;
-      padding: 40px 15px;
+      padding: 40px 20px;
       color: #fff;
       position: relative;
     }
 
-    .header-content {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 15px;
-    }
-
     .logo {
-      width: 120px;
-      height: 60px;
-      border-radius: 30%;
+      width: 100px;
+      height: 50px;
       object-fit: cover;
+      border-radius: 8px;
       position: absolute;
       left: 20px;
-      top: 50%;
-      transform: translateY(-50%);
+      top: 20px;
     }
 
     .heading {
-      color: black;
-      font-size: 20px;
+      font-size: 26px;
       font-weight: bold;
       margin: 0;
     }
 
-    /* Content */
-    .content {
+    /* Section */
+    .section {
       padding: 25px;
-      text-align: center;
+      border-bottom: 1px solid #eee;
     }
 
-    .content h2 {
+    .section:last-child {
+      border-bottom: none;
+    }
+
+    .section h2 {
+      font-size: 20px;
       color: #0ea5e9;
-    }
-
-    .content p {
-      margin: 10px 0 20px;
-      font-size: 14px;
-    }
-
-    /* Info Form */
-    .info-form {
-      text-align: left;
-      margin-top: 20px;
-    }
-
-    .info-form label {
-      display: block;
-      margin-bottom: 8px;
-      font-weight: bold;
-      color: #000;
-    }
-
-    .info-form input,
-    .info-form textarea,
-    .info-form select {
-      width: 100%;
-      padding: 10px;
       margin-bottom: 15px;
-      border: 1px solid #ddd;
-      border-radius: 6px;
-      font-size: 14px;
+      border-left: 4px solid #0ea5e9;
+      padding-left: 10px;
     }
 
-    .info-form textarea {
-      resize: vertical;
-      min-height: 80px;
+    .detail {
+      margin-bottom: 10px;
     }
 
-    /* Button */
-    .btn {
+    .detail strong {
       display: inline-block;
-      padding: 12px 25px;
-      background: linear-gradient(135deg, #0ea5e9, #000000);
-      color: #fff;
-      text-decoration: none;
-      border-radius: 6px;
-      font-weight: bold;
-      transition: 0.3s ease;
-      text-align: center;
-    }
-
-    .btn:hover {
-      opacity: 0.85;
+      width: 150px;
+      font-weight: 600;
+      color: #000;
     }
 
     /* Footer */
     .footer {
-      background: linear-gradient(135deg, #3baee4, #000000);
+      background: linear-gradient(135deg, #0ea5e9, #000);
       text-align: center;
       padding: 20px;
       color: #fff;
@@ -143,41 +102,36 @@
 
     <!-- Header -->
     <div class="header">
-      <div class="header-content">
-        <img src="/image/logo.png" class="logo">
-        <h1 class="heading">Get Information</h1>
-      </div>
+      <img src="/image/logo.png" class="logo">
+      <h1 class="heading">Customer Information</h1>
     </div>
 
-    <!-- Content -->
-    <div class="content">
-      <h2>Tell Us More About You</h2>
-      <p>Hi <strong>{{formData.name}}</strong>, please provide the following information so we can assist you better:</p>
+    <!-- Customer Details -->
+    <div class="section">
+      <h2>Customer Details</h2>
+      <div class="detail"><strong>Full Name:</strong> {{formData.name}}</div>
+      <div class="detail"><strong>Address:</strong> {{formData.address}}</div>
+      <div class="detail"><strong>Phone:</strong> {{formData.phone}}</div>
+      <div class="detail"><strong>Email:</strong> {{formData.email}}</div>
+    </div>
 
-      <!-- Information Form -->
-      <form class="info-form">
-        <label for="fullName">Full Name</label>
-        <input type="text" id="fullName" name="fullName" value="{{formData.name}}" required>
+    <!-- Service Details -->
+    <div class="section">
+      <h2>Service Details</h2>
+      <div class="detail"><strong>Service:</strong> {{formData.service}}</div>
+      <div class="detail"><strong>Package:</strong> Premium Car Wash</div>
+      <div class="detail"><strong>Price:</strong> $50</div>
+      <div class="detail"><strong>Notes:</strong> {{formData.notes}}</div>
+    </div>
 
-        <label for="email">Email Address</label>
-        <input type="email" id="email" name="email" value="{{formData.email}}" required>
-
-        <label for="phone">Phone Number</label>
-        <input type="tel" id="phone" name="phone" value="{{formData.phone}}" required>
-
-        <label for="service">Service Interested In</label>
-        <select id="service" name="service">
-          <option value="detailing">Car Detailing</option>
-          <option value="wash">Car Wash</option>
-          <option value="polish">Polish & Wax</option>
-          <option value="interior">Interior Cleaning</option>
-        </select>
-
-        <label for="message">Additional Details</label>
-        <textarea id="message" name="message" placeholder="Write your query or requirements here..."></textarea>
-
-        <a href="#" class="btn">Submit Information</a>
-      </form>
+    <!-- Vehicle Details -->
+    <div class="section">
+      <h2>Vehicle Details</h2>
+      <div class="detail"><strong>Make:</strong> {{formData.vehicle.make}}</div>
+      <div class="detail"><strong>Model:</strong> {{formData.vehicle.model}}</div>
+      <div class="detail"><strong>Year:</strong> {{formData.vehicle.year}}</div>
+      <div class="detail"><strong>Color:</strong> {{formData.vehicle.color}}</div>
+      <div class="detail"><strong>Type:</strong> {{formData.vehicle.type}}</div>
     </div>
 
     <!-- Footer -->
