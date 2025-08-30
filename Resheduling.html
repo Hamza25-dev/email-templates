@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Rescheduling</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 20px auto;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #c1ccd1, #349ccc);
+      text-align: center;
+      padding: 40px 15px;
+      color: #fff;
+      position: relative;
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .logo {
+      width: 120px;
+      height: 60px;
+      border-radius: 30%;
+      object-fit: cover;
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .heading {
+      color: black;
+      font-size: 20px;
+      font-weight: bold;
+      margin: 0;
+    }
+
+    /* Content */
+    .content {
+      padding: 25px;
+      text-align: center;
+    }
+
+    .content h2 {
+      color: #0ea5e9;
+    }
+
+    .content p {
+      margin: 10px 0 20px;
+      font-size: 14px;
+    }
+
+    /* Reschedule Form */
+    .reschedule-form {
+      text-align: left;
+      margin-top: 20px;
+    }
+
+    .reschedule-form label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #000;
+    }
+
+    .reschedule-form input,
+    .reschedule-form select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    /* Button */
+    .btn {
+      display: inline-block;
+      padding: 12px 25px;
+      background: linear-gradient(135deg, #0ea5e9, #000000);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: 0.3s ease;
+      text-align: center;
+    }
+
+    .btn:hover {
+      opacity: 0.85;
+    }
+
+    /* Footer */
+    .footer {
+      background: linear-gradient(135deg, #3baee4, #000000);
+      text-align: center;
+      padding: 20px;
+      color: #fff;
+      font-size: 13px;
+    }
+
+    .footer a {
+      color: #0ea5e9;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="header-content">
+        <img src="/image/logo.png" class="logo">
+        <h1 class="heading">Order Rescheduling</h1>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+      <h2>Need to Reschedule Your Order?</h2>
+      <p>Hi <strong>{{formData.name}}</strong>, we noticed you’d like to change your booking.  
+        Please select your new preferred date and time below:</p>
+
+      <!-- Reschedule Form -->
+      <form class="reschedule-form">
+        <label for="orderId">Order ID</label>
+        <input type="text" id="orderId" name="orderId" value="{{formData.orderId}}" readonly>
+
+        <label for="newDate">New Reservation Date</label>
+        <input type="date" id="newDate" name="newDate" required>
+
+        <label for="newTime">New Reservation Time</label>
+        <input type="time" id="newTime" name="newTime" required>
+
+        <a href="#" class="btn">Submit Reschedule Request</a>
+      </form>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>If you need assistance, contact us at
+        <a href="mailto:decentautodetailing@gmail.com">decentautodetailing@gmail.com</a>.
+      </p>
+      <p>&copy; 2025 Decent Auto Detailing. All rights reserved.</p>
+    </div>
+  </div>
+</body>
+
+</html>

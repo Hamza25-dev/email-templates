@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Feedback</title>
+    <style>
+        /* Global Reset */
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #c1ccd1, #349ccc);
+            text-align: center;
+            padding: 40px 15px;
+            color: #fff;
+            position: relative;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 120px;
+            height: 60px;
+            border-radius: 30%;
+            object-fit: cover;
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .heading {
+            color: black;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        /* Content */
+        .content {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .content h2 {
+            color: #0ea5e9;
+        }
+
+        .content p {
+            margin: 10px 0 20px;
+            font-size: 14px;
+        }
+
+        /* Feedback Form */
+        .feedback-form {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .feedback-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .feedback-form input,
+        .feedback-form textarea,
+        .feedback-form select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .feedback-form textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* Button */
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #0ea5e9, #000000);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.3s ease;
+            text-align: center;
+        }
+
+        .btn:hover {
+            opacity: 0.85;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #3baee4, #000000);
+            text-align: center;
+            padding: 20px;
+            color: #fff;
+            font-size: 13px;
+        }
+
+        .footer a {
+            color: #0ea5e9;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <img src="/image/logo.png" class="logo">
+                <h1 class="heading">Customer Feedback</h1>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <h2>We Value Your Feedback!</h2>
+            <p>Hi <strong>{{formData.name}}</strong>, thank you for choosing our service.
+                Please take a moment to share your experience with us:</p>
+
+            <form class="feedback-form">
+                <label for="rating">Overall Rating</label>
+                <select id="rating" name="rating">
+                    <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                    <option value="4">⭐⭐⭐⭐ Good</option>
+                    <option value="3">⭐⭐⭐ Average</option>
+                    <option value="2">⭐⭐ Poor</option>
+                    <option value="1">⭐ Very Bad</option>
+                </select>
+
+                <label for="comments">Your Comments</label>
+                <textarea id="comments" name="comments" placeholder="Write your feedback here..."></textarea>
+
+                <a href="#" class="btn">Submit Feedback</a>
+            </form>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>If you have further queries, contact us at
+                <a href="mailto:decentautodetailing@gmail.com">decentautodetailing@gmail.com</a>.
+            </p>
+            <p>&copy; 2025 Decent Auto Detailing. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+
+</html>

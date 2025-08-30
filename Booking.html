@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Confirmation</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: 30px auto;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #c1ccd1, #349ccc);
+      text-align: center;
+      padding: 50px 20px;
+      color: #fff;
+      position: relative;
+    }
+
+    .logo {
+      width: 110px;
+      height: 55px;
+      border-radius: 12px;
+      object-fit: cover;
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .heading {
+      color: black;
+      font-size: 26px;
+      font-weight: 800;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Content */
+    .content {
+      padding: 35px;
+      line-height: 1.6;
+    }
+
+    .content h2 {
+      color: #0ea5e9;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .content p {
+      font-size: 15px;
+      margin-bottom: 15px;
+    }
+
+    .highlight {
+      background: #e6f7ff;
+      padding: 6px 12px;
+      border-radius: 6px;
+      color: #0ea5e9;
+      font-weight: bold;
+    }
+
+    /* Details Boxes */
+    .details {
+      margin-top: 25px;
+    }
+
+    .card {
+      background: #fafafa;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      color: #000;
+      margin-bottom: 12px;
+      font-size: 16px;
+      border-bottom: 2px solid #0ea5e9;
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+
+    .card p {
+      margin: 8px 0;
+      font-size: 14px;
+    }
+
+    .card strong {
+      color: #111;
+    }
+
+    /* Footer */
+    .footer {
+      background: linear-gradient(135deg, #3baee4, #000000);
+      text-align: center;
+      padding: 22px;
+      color: #fff;
+      font-size: 13px;
+    }
+
+    .footer a {
+      color: #0ea5e9;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header">
+      <img src="/image/logo.png" class="logo">
+      <h1 class="heading">Booking Confirmation</h1>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+      <h2>Thank you for your booking!</h2>
+      <p>Hi <strong>{{formData.name}}</strong>,</p>
+      <p>
+        We’re excited to let you know that we’ve <span class="highlight">successfully received</span>
+        your order <strong>#[Order Number]</strong>.  
+        Below are your booking and service details for confirmation:
+      </p>
+
+      <!-- Services & Customer Details -->
+      <div class="details">
+        <div class="card">
+          <h3>🛠 Service Details</h3>
+          <p><strong>📅 Reservation Date:</strong> {{formData.date}}</p>
+          <p><strong>🧾 Services:</strong> {{formData.service}}</p>
+          <p><strong>💲 Total Amount:</strong> $[Total Amount]</p>
+        </div>
+
+        <div class="card">
+          <h3>👤 Customer Details</h3>
+          <p><strong>☎ Phone No:</strong> {{formData.phone}}</p>
+          <p><strong>📍 Address:</strong> {{formData.address}}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>
+        If you have any questions, contact us at
+        <a href="mailto:decentautodetailing@gmail.com">decentautodetailing@gmail.com</a>.
+      </p>
+      <p>&copy; 2025 Decent Auto Detailing. All rights reserved.</p>
+    </div>
+  </div>
+</body>
+
+</html>

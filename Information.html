@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get Information</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 20px auto;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #c1ccd1, #349ccc);
+      text-align: center;
+      padding: 40px 15px;
+      color: #fff;
+      position: relative;
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .logo {
+      width: 120px;
+      height: 60px;
+      border-radius: 30%;
+      object-fit: cover;
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .heading {
+      color: black;
+      font-size: 20px;
+      font-weight: bold;
+      margin: 0;
+    }
+
+    /* Content */
+    .content {
+      padding: 25px;
+      text-align: center;
+    }
+
+    .content h2 {
+      color: #0ea5e9;
+    }
+
+    .content p {
+      margin: 10px 0 20px;
+      font-size: 14px;
+    }
+
+    /* Info Form */
+    .info-form {
+      text-align: left;
+      margin-top: 20px;
+    }
+
+    .info-form label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #000;
+    }
+
+    .info-form input,
+    .info-form textarea,
+    .info-form select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .info-form textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    /* Button */
+    .btn {
+      display: inline-block;
+      padding: 12px 25px;
+      background: linear-gradient(135deg, #0ea5e9, #000000);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: 0.3s ease;
+      text-align: center;
+    }
+
+    .btn:hover {
+      opacity: 0.85;
+    }
+
+    /* Footer */
+    .footer {
+      background: linear-gradient(135deg, #3baee4, #000000);
+      text-align: center;
+      padding: 20px;
+      color: #fff;
+      font-size: 13px;
+    }
+
+    .footer a {
+      color: #0ea5e9;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="header-content">
+        <img src="/image/logo.png" class="logo">
+        <h1 class="heading">Get Information</h1>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+      <h2>Tell Us More About You</h2>
+      <p>Hi <strong>{{formData.name}}</strong>, please provide the following information so we can assist you better:</p>
+
+      <!-- Information Form -->
+      <form class="info-form">
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" name="fullName" value="{{formData.name}}" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" value="{{formData.email}}" required>
+
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" value="{{formData.phone}}" required>
+
+        <label for="service">Service Interested In</label>
+        <select id="service" name="service">
+          <option value="detailing">Car Detailing</option>
+          <option value="wash">Car Wash</option>
+          <option value="polish">Polish & Wax</option>
+          <option value="interior">Interior Cleaning</option>
+        </select>
+
+        <label for="message">Additional Details</label>
+        <textarea id="message" name="message" placeholder="Write your query or requirements here..."></textarea>
+
+        <a href="#" class="btn">Submit Information</a>
+      </form>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>If you need more help, contact us at
+        <a href="mailto:decentautodetailing@gmail.com">decentautodetailing@gmail.com</a>.
+      </p>
+      <p>&copy; 2025 Decent Auto Detailing. All rights reserved.</p>
+    </div>
+  </div>
+</body>
+
+</html>
